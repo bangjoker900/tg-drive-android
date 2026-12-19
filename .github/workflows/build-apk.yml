@@ -18,14 +18,18 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Setup Android SDK & Gradle
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build Debug APK
-        run: gradle assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: tg-drive-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
